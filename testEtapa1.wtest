@@ -1,0 +1,39 @@
+import empresaDeServicios.*
+import profesionales.*
+describe "test etapa 1" {
+    const uniSanMartin = new Universidad(provincia = "Buenos Aires", honorariosRecomendados = 3500)
+    const uniRosario = new Universidad(provincia = "Santa Fe", honorariosRecomendados = 2800)    
+    const uniCorrientes = new Universidad(provincia = "Corrientes", honorariosRecomendados = 4200)
+    const uniHurlingam = new Universidad(provincia = "Hurlingam", honorariosRecomendados = 8800)
+    
+    const juana = new ProfesionalVinculado(universidad = uniRosario) 
+    const melina = new ProfesionalAsociadoAlLitoral(universidad = uniCorrientes)
+    const rocio = new ProfesionalLibre(universidad = uniHurlingam, honorarios = 5000 , puedeTrabajarEn = ["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidad = uniRosario, honorarios = 3200 , puedeTrabajarEn = ["Santa Fe", "Entre Rios"])
+
+    const empresa = new Empresa(honorarioReferencia = 3500)
+    method initialize(){
+        empresa.contratar(juana)
+        empresa.contratar(melina)
+        empresa.contratar(rocio)
+        empresa.contratar(luciana)
+    }
+    test "dos de sus profesionales estudiaron en Rosario" {
+        assert.equals(2 , empresa.cantidadProfesionalesQueEstudiaronEn(uniRosario))
+    }
+    test "uno de sus profesionales estudio en hurlingam" {
+        assert.equals(1 , empresa.cantidadProfesionalesQueEstudiaronEn(uniHurlingam))
+    }
+    test "cero de sus profesionales estudiaron en sanMartin" {
+        assert.equals(0 , empresa.cantidadProfesionalesQueEstudiaronEn(uniSanMartin))
+    }
+    test "como profesionales caros, solamente a Rocío." {
+        assert.equals([rocio], empresa.profesionalesCaros())
+    }
+    test "como universidades formadoras, a las de Rosario, Corrientes y Hurlingham." {
+        assert.equals([uniRosario, uniCorrientes, uniHurlingam], empresa.universidadesFormadoras())
+    }
+    test "como profesional más barato a Juana." {
+        assert.equals(juana, empresa.profesionalMasBarato())
+    }
+}
